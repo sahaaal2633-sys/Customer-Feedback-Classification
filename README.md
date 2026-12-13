@@ -159,6 +159,46 @@ The complete evaluation reports are available in:
 - **Hamming Loss:** Measures the proportion of incorrect label decisions. Lower values indicate better performance.
 - **Exact Match Ratio:** Measures how often all seven predicted labels exactly match the actual labels for a review.
 
+## Dashboard Screenshots
+
+The following screenshots show the five main sections of the Streamlit dashboard.
+
+### Overview
+
+![Overview Dashboard](screenshot/01-overview-dashboard.webp)
+
+![Overview Review Charts](screenshot/02-overview-review-charts.webp)
+
+### Feedback Analysis
+
+![Feedback Analysis Overview](screenshot/03-feedback-analysis-overview.webp)
+
+![Feedback Category Analysis](screenshot/05-feedback-category-analysis.webp)
+
+![Customer Sentiment Insights](screenshot/06-Customer%20Sentiment%20Insights.webp)
+
+### AI Classification
+
+![AI Classification Input](screenshot/07-ai-classification-input.webp)
+
+![AI Prediction Scores](screenshot/08-ai-prediction-scores.webp)
+
+### Explore Reviews
+
+![Review Search Filters](screenshot/09-review-search-filters.webp)
+
+![Review Search Results](screenshot/10-review-search-results.webp)
+
+### Model Performance
+
+![Model Performance Overview](screenshot/04-model-performance-overview.webp)
+
+![Model Performance Metrics](screenshot/11-model-performance-overview.webp)
+
+![Model Metric Explanations](screenshot/12-model-metric-explanations.webp)
+
+![Model Category F1 Insights](screenshot/13-model-category-f1-insights.webp)
+
 ## Streamlit Dashboard Features
 
 The project includes an interactive dashboard with five main sections.
