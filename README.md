@@ -206,8 +206,10 @@ A category is detected when its decision score meets or exceeds its threshold. T
 
 ## Project Structure
 
+The public GitHub repository contains the application code, notebooks, trained model artifacts, and evaluation reports. Dataset files and generated review data are excluded from the repository because their redistribution terms need to be respected.
+
 ```text
-Feedback Classification/
+Customer-Feedback-Classification/
 │
 ├── .streamlit/
 │   └── config.toml
@@ -218,18 +220,7 @@ Feedback Classification/
 │   └── check_preprocessing.py
 │
 ├── cleaned_data/
-│   ├── tfidf/
-│   │   ├── X_train_tfidf.npz
-│   │   ├── X_val_tfidf.npz
-│   │   └── X_test_tfidf.npz
-│   ├── cleaned_app_reviews.csv
-│   ├── processed_app_reviews.csv
-│   ├── train.csv
-│   ├── validation.csv
-│   └── test.csv
-│
-├── dataset/
-│   └── App Review.csv
+│   └── final_test_classification_report.csv
 │
 ├── models/
 │   ├── final_feedback_model.joblib
@@ -251,73 +242,89 @@ Feedback Classification/
 │   ├── final_test_classification_report.csv
 │   └── final_test_metrics.csv
 │
-├── requirements.txt
-└── README.md
+├── .gitignore
+└── requirements.txt
 ```
 
-**Model files:** `tfidf_vectorizer.joblib` is the earlier 10,000-feature vectorizer from Notebook 06. The Streamlit application uses the files prefixed with `final_`.
+**Local data files:** The notebooks and dashboard use local files that are intentionally not committed to GitHub. Follow the setup steps below to obtain and generate them.
 
 ## Installation and Setup
 
 ### Requirements
 
-- Python 3.13 or 3.14 (the notebooks were developed with Python 3.13.0, and the Streamlit app was run with Python 3.14.2)
+- Python (use a version compatible with the package versions in `requirements.txt`)
 - pip
+- Jupyter Notebook or JupyterLab
 
-Open a terminal in the project folder (`Feedback Classification`) before running the steps below.
+### 1. Clone the Repository
 
-### 1. Create a Virtual Environment
+```bash
+git clone https://github.com/sahaaal2633-sys/Customer-Feedback-Classification.git
+cd Customer-Feedback-Classification
+```
+
+### 2. Obtain the Dataset
+
+Download the dataset from the [Zenodo dataset record](https://zenodo.org/records/22370774). Review the dataset record and the underlying source dataset's licence and attribution terms before downloading or reusing the review text.
+
+Place the downloaded source CSV in the following local path:
+
+```text
+dataset/App Review.csv
+```
+
+The dataset and generated review CSV files are excluded from this GitHub repository. Do not upload or redistribute them unless their applicable licence terms explicitly permit it.
+
+### 3. Create and Activate a Virtual Environment
 
 ```bash
 python3 -m venv venv
-```
-
-Activate the environment:
-
-**macOS / Linux**
-
-```bash
 source venv/bin/activate
 ```
 
-**Windows**
+On Windows, activate it with:
 
 ```powershell
-venv\Scripts\activate
+venv\\Scripts\\activate
 ```
 
-### 2. Install Dependencies
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Generate Model Files (If Required)
+### 5. Generate the Local Data Files
 
-If the `models/` directory does not contain the trained model files, run notebooks 01 to 07 in order to generate them.
+Open and run the notebooks in order, starting with Notebook 01. In particular:
 
-### 4. Run the Streamlit Application
+- Notebook 02 creates `cleaned_data/cleaned_app_reviews.csv`.
+- Notebook 04 creates `cleaned_data/processed_app_reviews.csv`, which is required by the Streamlit dashboard and preprocessing checker.
 
-From the project root directory:
+Run the notebooks from the project root using Jupyter, or adjust their relative paths if you choose a different working directory.
+
+### 6. Run the Streamlit Application
+
+After `cleaned_data/processed_app_reviews.csv` has been generated, run this command from the project root:
 
 ```bash
-streamlit run app/app.py
+python3 -m streamlit run app/app.py
 ```
 
 Open the local URL displayed in the terminal, usually:
 
 http://localhost:8501
 
-**Compatibility note:** The saved model files should be loaded using compatible versions of scikit-learn and other relevant dependencies. Refer to `requirements.txt` for the tested package versions.
+The trained model artifacts are included in the `models/` directory. If those files are missing, run the model-training workflow in Notebook 07 to regenerate them. Use compatible versions of scikit-learn and the other dependencies when loading saved model files.
 
 ## Verifying Text Preprocessing
 
 The application must preprocess new reviews in the same way as Notebook 04 to maintain consistency with model training.
 
-To verify preprocessing, run the following command from the `app/` directory:
+First, complete the dataset setup and run Notebook 04 so that `cleaned_data/processed_app_reviews.csv` exists. Then run the following command from the project root:
 
 ```bash
-python check_preprocessing.py
+python3 app/check_preprocessing.py
 ```
 
 The script compares application preprocessing with the saved `cleaned_review_text` values and should report:
